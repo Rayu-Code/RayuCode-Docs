@@ -51,11 +51,11 @@ curl -fsSL https://rayucode.com/desktop | bash
 
 ```powershell
 # Windows (PowerShell)
-irm https://rayucode.com/desktop.ps1 | iex
+irm https://rayucode.com/install-desktop.ps1 | iex
 ```
 
 You can also download Desktop installers directly from
-<https://rayucode.com/desktop> or
+<https://rayucode.com/download> or
 [`Choeng-Rayu/rayucode-app` Releases](https://github.com/Choeng-Rayu/rayucode-app/releases).
 
 ### After installing the CLI

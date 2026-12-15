@@ -7,7 +7,7 @@ VS Code, or shared daemon) holds the state. Start with these fast diagnostics:
 rayu version
 rayu auth status
 rayu auth doctor --validate
-rayu server status
+rayu api-bridge --help
 ```
 
 ---
@@ -17,7 +17,7 @@ rayu server status
 ### "Authentication required" or expired session
 
 1. Sign in again for your surface:
-   - **CLI:** run `rayu login` (or `rayu login --qr` over SSH / headless boxes).
+   - **CLI:** run `rayu login` (or `rayu login --no-browser` over SSH / headless boxes).
    - **Desktop app:** open **Settings → Account & Usage** or click **Sign in**.
    - **VS Code:** run **Rayucode: Sign in to Rayu** from the Command Palette.
 2. Each surface stores its own Rayu sign-in file (`~/.rayu/rayu-auth.json`,

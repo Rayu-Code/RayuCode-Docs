@@ -17,17 +17,17 @@ current directory.
 | `-m`, `--model <ID>` | Initial model id from `rayu model list` |
 | `-r`, `--resume [ID]` | Resume a saved session by id/short name, or open the session picker |
 | `-C`, `--cwd <DIR>` | Working directory for the local client process |
-| `--server-cwd <DIR>` | Remote working directory sent to the daemon when using `--socket` |
+| `--remote-working-dir <DIR>` | Working directory sent to a remote server when using `--socket` |
 | `--socket <PATH>` | Custom daemon Unix socket path / named pipe instead of the shared daemon |
 | `--ssh <HOST>` | Attach the local TUI to a persistent daemon on a remote SSH host |
 | `--ssh-binary <PATH>` | Remote `rayu` executable name or literal path (requires `--ssh`) |
 | `--ssh-server-socket <PATH>` | Remote daemon socket override for isolated SSH daemons (requires `--ssh`) |
-| `--profile <PROFILE>` | Built-in tool profile: `full`, `coding`, `acp`, `minimal`/`lite`, or `none` |
+| `--tool-profile <PROFILE>` | Built-in tool profile: `full`, `coding`, `acp`, `minimal`/`lite`, or `none` |
 | `--tools <LIST>` | Explicit comma-separated allowlist of built-in tools (`*` or `all` for full toolset) |
-| `--disable-tools <LIST>` | Comma-separated built-in tools to hide after applying the profile |
-| `--no-tools` | Hide all built-in tools unless opted back in via `--tools` or `[tools].enabled` |
+| `--disabled-tools <LIST>` | Comma-separated built-in tools to hide after applying the profile |
+| `--disable-base-tools` | Hide all built-in tools unless opted back in via `--tools` or `[tools].enabled` |
 | `--mcp-tools <MODE>` | MCP tool exposure mode: `auto`, `eager`, or `deferred` |
-| `--mcp-deferred-threshold <N>` | Token threshold at which `--mcp-tools=auto` switches to deferred exposure |
+| `--mcp-tools-token-threshold <N>` | Token threshold at which `--mcp-tools=auto` switches to deferred exposure |
 | `--claude-code` | Launch Anthropic's `claude` CLI routed through Rayu's local Anthropic bridge |
 | `--claude-app` | Point Claude Desktop at Rayu's local bridge and open/restart it (macOS/Windows) |
 | `--claude-app-restore` | Restore Claude Desktop's first-party Anthropic profile |
@@ -69,9 +69,13 @@ See [Headless & CI](./30-headless-and-ci.md) for schemas and scripting examples.
 
 Run an interactive line-by-line prompt loop without full-screen terminal chrome.
 
-### `rayu attach`
+### `rayu connect`
 
-Attach the TUI to an already-running daemon or session (`--socket`).
+Connect to an already-running daemon (`--socket`):
+
+```bash
+rayu connect
+```
 
 ### `rayu session`
 
@@ -98,7 +102,7 @@ exports JSON timelines, or renders an MP4 video walkthrough.
 
 ```bash
 rayu login                  # interactive browser sign-in
-rayu login --qr             # show QR code and sign-in URL (ideal over SSH)
+rayu login --no-browser     # show QR code and sign-in URL (ideal over SSH)
 rayu login --print-auth-url # scriptable login step 1
 rayu login --callback-url "http://127.0.0.1:.../callback?..."
 rayu login --auth-code <CODE>
@@ -158,11 +162,9 @@ Manage the shared background daemon (`rayu serve`):
 
 ```bash
 rayu server start [--json]
-rayu server status
-rayu server reload [--force]   # hand live sessions to an updated binary safely
-rayu server stop [--force]     # terminate daemon (drops active runs)
-rayu server promote            # promote a selfdev canary build
-rayu server keepalive
+rayu server promote [VERSION] [--json]
+rayu server reload [--force] [--json]  # hand live sessions to an updated binary safely
+rayu server stop --force [--json]      # terminate daemon (drops active runs)
 ```
 
 `rayu serve` accepts `--server-name <NAME>` and `--product <cli|vscode|desktop>`

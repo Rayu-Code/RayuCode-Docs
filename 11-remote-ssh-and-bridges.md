@@ -30,7 +30,7 @@ rayu --ssh dev --resume session_remote_id
 Inside the attached SSH TUI, `/login` detects whether the remote host needs
 authentication:
 
-- Sign in directly via browser OAuth / QR code (`/login` / `rayu login --qr`),
+- Sign in directly via browser OAuth / QR code (`/login` or `rayu login --no-browser`),
   with tokens stored privately on the remote host (`0600`).
 - Or choose an explicit **one-time credential import** (`Yes` confirmation
   required; `No` is selected by default) to copy your local Rayu-managed OAuth

@@ -1,15 +1,16 @@
 # 17. VS Code extension
 
 **RayuCode for VS Code** (`RayuCode.rayucode`) puts Rayu's coding agent directly
-inside VS Code using the **same Rust daemon engine** (`rayu api-bridge`) as the CLI
-and [RayuCode Desktop](./08-desktop-app.md).
+inside Visual Studio Code using the **same shared Rust daemon** (`rayu serve` +
+`rayu api-bridge`, Harness API `v1.21+`) as the CLI and
+[RayuCode Desktop](./08-desktop-app.md).
 
 Sessions, skills (`~/.rayu/skills`), MCP servers (`~/.rayu/mcp.json`), and
 config (`~/.rayu/config.toml`) stay synchronized automatically across VS Code,
 Desktop, and the terminal.
 
 - **Marketplace id:** [`RayuCode.rayucode`](https://marketplace.visualstudio.com/items?itemName=RayuCode.rayucode)
-- **Requirement:** VS Code `^1.106.0` in a trusted local workspace (virtual and untrusted workspaces are disabled for tool safety)
+- **Requirement:** VS Code `^1.106.0` in a trusted local workspace (`untrustedWorkspaces` and `virtualWorkspaces` are disabled for tool safety)
 - **Source repository:** [`Choeng-Rayu/rayucode-app`](https://github.com/Choeng-Rayu/rayucode-app)
 
 ---
@@ -19,23 +20,24 @@ Desktop, and the terminal.
 You do **not** have to install the CLI separately before installing the
 extension:
 
-1. If no `rayu` binary is found in `~/.rayu/builds/`, `~/.local/bin/`, or on `PATH`
-   (or set via `rayucode.binaryPath`), VS Code **automatically downloads** the
-   matching target binary from [`Choeng-Rayu/rayucode-v2`](https://github.com/Choeng-Rayu/rayucode-v2)
+1. On startup, if no compatible `rayu` binary is found in `~/.rayu/builds/`,
+   `~/.local/bin/`, or on `PATH` (or set via `rayucode.binaryPath`), VS Code
+   **automatically downloads** the matching release binary from
+   [`Choeng-Rayu/rayucode-v2`](https://github.com/Choeng-Rayu/rayucode-v2)
    GitHub Releases, verifies its `SHA256SUMS` checksum, and places it in the
    shared binary store (`~/.rayu/builds/versions/<ver>/` on Linux/macOS,
    `%LOCALAPPDATA%\rayu\builds\versions\<ver>\` on Windows).
 2. When `rayucode.autoUpdateEngine` is enabled (the default), VS Code checks for
-   engine updates shortly after startup and **every hour** in the background,
-   upgrading smoothly between turns with `upgrade_runtime_v1` without breaking
-   active conversations.
+   engine updates on startup, after extension updates, and **every hour** in the
+   background, applying verified upgrades cleanly when idle.
 
 ---
 
 ## Signing in cleanly alongside CLI and Desktop
 
-VS Code attaches to the shared `rayu api-bridge` (`v1.21+`) and signs in via VS
-Code's built-in `rayu` Authentication Provider, storing credentials separately in:
+VS Code attaches to the shared `rayu api-bridge` (`Hello.product = "vscode"`)
+and signs in via VS Code's built-in `Rayu` Authentication Provider, storing
+credentials separately in:
 
 ```text
 ~/.rayu/auth/vscode.json
@@ -46,78 +48,82 @@ or Desktop (`~/.rayu/auth/desktop.json`) sign-in session.
 
 ---
 
-## Layout & panels
+## Workbench layout & panels
 
 | Surface | Where it lives | What it does |
 |---|---|---|
-| **Workspace panel** (`rayucode.workspace`) | **Secondary Sidebar** | Management hub for sessions, workspace context, background runs, integrations, and runtime status |
-| **Chat tabs** (`rayucode.chat`) | **Editor area** | Each conversation opens in its own editor tab so multiple tasks can stream in parallel |
-| **Swarm tab** (`rayucode.swarm`) | **Editor area** | Opens/activates automatically when Orchestrator/swarm work starts, showing workers, contracts, and activity |
-| **Rayucode Context** | **Explorer sidebar** | Drop files directly into this Explorer pane to insert `@`-mentions without holding `Shift` |
-| **Changes & Diffs** | **VS Code Source Control (`workbench.view.scm`)** | Clicking changed files delegates cleanly to VS Code's native SCM diff view alongside inline diff decorations (`rayucode.showInlineDiffs`) |
+| **Workspace view** (`rayucode.chat` inside `rayucode` container) | **Secondary Sidebar** | Docked chat and session sidebar alongside your editor |
+| **Mission Control panel** (`rayucode.workspace`) | **Editor tab** | Full-width RayuCode workspace (`Ctrl/Cmd+Shift+R`, or split beside via `Ctrl/Cmd+Alt+Shift+R`) synchronized over the same `SessionHub` |
+| **Virtual Swarm tab** (`rayucode.swarm`) | **Editor tab** | Standalone 2D Virtual Agent Floor (`Open Virtual Swarm Tab`) showing worker telemetry, DMs, board messages, and shared plans |
+| **Source Control & Changes** | **VS Code Source Control (`workbench.view.scm`)** | Inline diff previews in chat, while **Open Changes & Diff Review** (`rayucode.openChanges`) and **Review Changes in RayuCode** (`rayucode.scmOpenChanges`) focus VS Code's built-in SCM view |
 
-> **Tip when dragging into chat:** Webview panes in VS Code require holding
-> `Shift` while dragging Explorer files into the chat editor; dropping into the
-> Explorer **Rayucode Context** view works with a normal drag.
+> **Tip when dragging into webviews:** When dragging Explorer files into a VS
+> Code webview panel, hold `Shift` while dropping, or use the Explorer right-click
+> action **Add to RayuCode Context** (`rayucode.addToContext`).
 
 ---
 
 ## Keyboard shortcuts
 
-| Action | macOS | Linux / Windows |
+| Command | Shortcut (macOS) | Shortcut (Windows / Linux) |
 |---|---|---|
-| Open / focus Rayucode panel | `Cmd+Alt+R` | `Ctrl+Alt+R` |
-| Open chat in editor tab | `Cmd+Alt+Shift+R` | `Ctrl+Alt+Shift+R` |
-| Send current editor selection to Rayucode | `Cmd+Shift+R` | `Ctrl+Shift+R` |
-| Add active file / selection to `@`-context | `Cmd+Shift+L` | `Ctrl+Shift+L` |
-| Start new Rayucode session | `Alt+Shift+B` | `Alt+Shift+B` |
+| `RayuCode: Open RayuCode` (`rayucode.openFromEditorTitle`) | `Cmd+Alt+R` | `Ctrl+Alt+R` |
+| `RayuCode: Open RayuCode Beside Editor` (`rayucode.openBeside`) | `Cmd+Alt+Shift+R` | `Ctrl+Alt+Shift+R` |
+| `RayuCode: Open Mission Control Panel` (`rayucode.openWorkspacePanel`) | `Cmd+Shift+R` | `Ctrl+Shift+R` |
+| `RayuCode: Add Selection to RayuCode Context` (`rayucode.sendSelection`, editor focus) | `Cmd+Shift+L` | `Ctrl+Shift+L` |
+| `RayuCode: Open Background Processes` (`rayucode.openBackgroundProcesses`) | `Alt+Shift+B` | `Alt+Shift+B` |
 
 ---
 
-## Extension settings
+## Extension settings (11 settings)
 
-Configure in VS Code **Settings** (`Cmd/Ctrl+,`) under **Rayucode**:
+Configure in VS Code **Settings** (`Cmd/Ctrl+,`) under **RayuCode**:
 
-| Setting | Default | Purpose |
+| Setting | Default | Description |
 |---|---|---|
-| `rayucode.binaryPath` | `""` | Custom path to the `rayu` binary (global user setting only; ignored from untrusted workspaces) |
-| `rayucode.autoUpdateEngine` | `true` | Automatically download and apply verified `rayu` engine updates |
-| `rayucode.defaultModel` | `""` | Override default model id for new editor sessions |
-| `rayucode.defaultThinkingLevel` | `"medium"` | Default thinking effort (`off`, `low`, `medium`, `high`, `xhigh`) |
-| `rayucode.permissionMode` | `"default"` | Default mode: `default` (Ask), `acceptEdits` (Auto-edit), `plan` (Plan), `fullManage` (Full Manage), or `orchestrator` |
-| `rayucode.theme` | `"auto"` | Editor chat theme (`auto`, `rayu`, `rayu-dark`, `rayu-light`) |
-| `rayucode.sendWith` | `"enter"` | Submit prompt with `enter` or `cmdEnter` |
-| `rayucode.showInlineDiffs` | `true` | Show inline edit diff preview markers in open editors |
-| `rayucode.mcpServers` | `{}` | Workspace-level MCP server overrides merged with `~/.rayu/mcp.json` |
-| `rayucode.systemPrompt` | `""` | Extra instructions appended for sessions started from VS Code |
-| `rayucode.runtime.socketPath` | `""` | Custom IPC socket / Windows named pipe path override for `api-bridge` |
+| `rayucode.openLocation` | `"secondarySidebar"` | Default launch location: `secondarySidebar`, `beside`, or `editorTab` |
+| `rayucode.showEditorTitleIcon` | `true` | Show the RayuCode Fox icon button in the Editor Tab Bar |
+| `rayucode.contextActionsAutoSubmit` | `false` | Auto-submit prompts from contextual code/terminal actions (`false` prefill for review) |
+| `rayucode.apiSocketPath` *(machine)* | `""` | Custom path to `rayu-api.sock` (`RAYU_API_SOCKET` / runtime default when empty) |
+| `rayucode.binaryPath` *(machine)* | `""` | Custom path to the `rayu` binary (`""` uses discovered/managed binaries) |
+| `rayucode.autoStartBridge` *(machine)* | `true` | Automatically start `rayu --no-update api-bridge` if no bridge is listening |
+| `rayucode.autoUpdateEngine` *(machine)* | `true` | Automatically check GitHub Releases for newer `rayu` engine binaries every hour |
+| `rayucode.theme` | `"auto"` | Theme polarity: `auto`, `dark` (Warm Graphite Dark), `light` (Warm Paper Light), or `vscode` (inherit VS Code tokens) |
+| `rayucode.accent` | `"green"` | Brand accent color: `green` (Rayu Green) or `blue` (Ocean Blue) |
+| `rayucode.defaultPermissionMode` | `"default"` | Default permission mode for new sessions: `default`, `acceptEdits`, `plan`, `fullManage`, or `orchestrator` |
+| `rayucode.runtime.socketPath` *(machine)* | `""` | Legacy alias for `rayucode.apiSocketPath` |
 
 ---
 
-## Commands (`Ctrl/Cmd+Shift+P`)
+## Contributed commands (35 commands)
 
-RayuCode registers **35 commands** in the VS Code Command Palette:
+All commands are available in the VS Code Command Palette (`Cmd/Ctrl+Shift+P`)
+under the **RayuCode** category:
 
-- **Sessions & Workspace:** `Open Panel`, `Open in Editor Tab`, `New Session`,
-  `Search & Resume Session`, `Select Workspace Folder`, `Inspect Background Tasks`,
-  `Open Swarm Workspace`, `View Tracked Changes`
-- **Context & Selection:** `Add Selection to Context`, `Send Selection to Rayucode`,
-  `Copy Focused Selection Target`, `Add Focused Context Item` (`addToContext`),
-  `Remove Context Item`, `Open Context File`
-- **Slash & Composer:** `Paste into Composer`, `Send Prompt`, `Cancel Turn`,
-  `Manage Tool Permissions`, `Open Plan Mode`, `Rewind Checkpoints`
-- **Models & Appearance:** `Switch Model`, `Set Reasoning Effort`,
-  `Switch Theme`, `Open Settings`
-- **Account & Integrations:** `Sign in to Rayu`, `Sign out`, `Refresh Account & Usage`,
-  `Configure Telegram Bot`, `Configure GitHub Actions`
-- **Runtime & Diagnostics:** `Runtime Doctor`, `Check for Engine Updates`,
-  `Restart Engine`, `Open Engine Logs`, `Show Welcome Guide`,
-  `Install / Configure Shell CLI`
+- **Workbench & Sessions:** `Open RayuCode`, `Open RayuCode Beside Editor`,
+  `New Session`, `Resume Session`, `Focus RayuCode Sidebar`,
+  `Open Mission Control Panel`, `Open Swarm Mission Control`,
+  `Open Virtual Swarm Tab`, `Open Agents & Personas`, `Open Automations`,
+  `Open Plugins, MCP & Skills`, `Open Background Processes`,
+  `Open Remote Access`, `Open RayuCode Settings`
+- **Browser, Terminal & Source Control:** `Open Terminal in VS Code`,
+  `Open Browser in VS Code`, `Open Changes & Diff Review`,
+  `Review Changes in RayuCode`, `Review Working Tree Diff with RayuCode`,
+  `Draft Commit Message with RayuCode`
+- **Editor, Explorer, Diagnostics & Terminal Actions:**
+  `Add Selection to RayuCode Context`, `Add to RayuCode Context`,
+  `Ask RayuCode about this...`, `Explain Selection with RayuCode`,
+  `Refactor / Fix Selection with RayuCode`, `Generate Tests with RayuCode`,
+  `Fix with RayuCode`, `Explain Error with RayuCode`,
+  `Ask RayuCode about Terminal Output`, `Fix Terminal Error with RayuCode`
+- **Engine, Quick Actions & Account:** `Reload Daemon / Restart API Bridge`,
+  `Install or Update Rayu Engine`, `RayuCode Quick Actions`,
+  `Sign In to RayuCode`, `Sign Out of RayuCode`
 
-> **Note on `Runtime Doctor`:** When VS Code attaches to a shared daemon already
-> started by the CLI or Desktop app, Runtime Doctor intentionally shows `Shared`
-> ownership instead of a private child PID. Run **Restart Engine** if you ever need
-> to recycle the bridge locally.
+> **Note on shared daemons:** When VS Code attaches to an existing shared daemon
+> started by the CLI or Desktop app, Runtime status displays `Shared` ownership
+> rather than a private child PID. Use **RayuCode: Reload Daemon / Restart API Bridge**
+> to restart the bridge cleanly.
 
 ## Next
 

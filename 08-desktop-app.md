@@ -5,7 +5,7 @@ runs on the same shared Rust `rayu` engine (`rayu api-bridge` over protocol
 `v1.21+`) as the CLI/TUI and [VS Code extension](./17-vscode-extension.md), so
 your sessions, skills, MCP servers, and settings stay synced across every window.
 
-- **Download:** <https://rayucode.com/desktop>
+- **Download:** <https://rayucode.com/download> (macOS/Linux script: `https://rayucode.com/desktop`, Windows script: `https://rayucode.com/install-desktop.ps1`)
 - **Source & releases:** [`Choeng-Rayu/rayucode-app`](https://github.com/Choeng-Rayu/rayucode-app)
 
 ---
@@ -31,7 +31,7 @@ curl -fsSL https://rayucode.com/desktop | bash
 - **Direct installer / PowerShell:** Run:
 
 ```powershell
-irm https://rayucode.com/desktop.ps1 | iex
+irm https://rayucode.com/install-desktop.ps1 | iex
 ```
 
 Direct `.exe` / portable `.zip` assets from GitHub Releases follow `SHA256SUMS`
@@ -55,8 +55,9 @@ OAuth credentials independently:
 ```
 
 Sign in from the welcome screen or **Settings → Account & Usage** (browser
-OAuth redirects via `https://rayucode.com/desktop/token`), or use `RAYU_API_KEY`
-in `~/.config/rayucode/rayu.env`. Signing out of Desktop never logs out your CLI
+OAuth opens `https://rayucode.com/cli-login?...&client=desktop` and exchanges
+the loopback token via `https://api.rayucode.com/api/desktop/token`), or use
+`RAYU_API_KEY` in `~/.config/rayucode/rayu.env`. Signing out of Desktop never logs out your CLI
 (`~/.rayu/rayu-auth.json`) or VS Code (`~/.rayu/auth/vscode.json`) session.
 
 ---

@@ -26,10 +26,10 @@ catalog and credit limits.
 From your shell:
 
 ```bash
-rayu login            # opens browser login on https://rayucode.com
-rayu login --qr       # prints a QR code / URL for headless or SSH terminals
-rayu account login    # explicit Rayu account subcommand
-rayu account status   # print email, plan tier, and credit summary
+rayu login               # opens browser login on https://rayucode.com
+rayu login --no-browser  # prints a QR code / URL for headless or SSH terminals
+rayu account login       # explicit Rayu account subcommand
+rayu account status      # print email, plan tier, and credit summary
 ```
 
 Inside an interactive TUI session, run `/login` or `/connect`. If your browser
@@ -42,7 +42,7 @@ In protocol `v1.21+` (`shared_daemon_v1`), the Desktop app and VS Code extension
 share the same background `rayu serve` / `rayu api-bridge` daemon as the CLI
 while keeping separate per-product Rayu sign-in files:
 
-- **RayuCode Desktop:** `~/.rayu/auth/desktop.json` (signs in via the Account screen or welcome screen using `https://rayucode.com/desktop/token`).
+- **RayuCode Desktop:** `~/.rayu/auth/desktop.json` (signs in via the Account screen or welcome screen using `https://rayucode.com/cli-login?...&client=desktop` and `https://api.rayucode.com/api/desktop/token`).
 - **RayuCode for VS Code:** `~/.rayu/auth/vscode.json` (signs in via VS Code's built-in `rayu` Authentication Provider).
 
 This means signing out in Desktop or VS Code does not unexpectedly log out your

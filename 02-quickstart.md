@@ -21,9 +21,9 @@ On first launch, Rayu walks you through signing in with your Rayu account
 You can also sign in directly from the shell:
 
 ```bash
-rayu login            # opens browser sign-in
-rayu login --qr       # prints a QR code / URL for SSH or headless boxes
-rayu account status   # check your signed-in account, plan, and credits
+rayu login               # opens browser sign-in
+rayu login --no-browser  # prints QR code / URL for SSH or headless boxes
+rayu account status      # check your signed-in account, plan, and credits
 ```
 
 If you prefer an API key (`Pro`, `Plus`, `Max`, or team plans with API access):

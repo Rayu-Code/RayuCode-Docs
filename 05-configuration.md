@@ -76,8 +76,9 @@ disabled = []                    # tools hidden after applying profile
 mcp_tools = "auto"               # auto | eager | deferred
 ```
 
-You can override these per run via `--profile`, `--tools`, `--disable-tools`,
-`--no-tools`, and `--mcp-tools`. See [CLI reference](./06-cli-reference.md).
+You can override these per run via `--tool-profile`, `--tools`,
+`--disabled-tools`, `--disable-base-tools`, and `--mcp-tools`. See
+[CLI reference](./06-cli-reference.md).
 
 ### `[agents]`
 

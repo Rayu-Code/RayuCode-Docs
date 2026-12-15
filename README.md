@@ -29,11 +29,12 @@ curl -fsSL https://rayucode.com/desktop | bash     # macOS / Linux
 ```
 
 ```powershell
-irm https://rayucode.com/desktop.ps1 | iex         # Windows PowerShell
+irm https://rayucode.com/install-desktop.ps1 | iex   # Windows PowerShell
 ```
 
-See [Installation](./01-installation.md) for Windows Store / SmartScreen notes,
-`preview`/`stable` release channels, legacy Node v2 migration, and building from
+See [Installation](./01-installation.md) or <https://rayucode.com/download> for
+Windows Store / SmartScreen notes, `preview`/`stable` release channels, legacy
+Node v2 migration, and building from
 [`Choeng-Rayu/rayucode-v2`](https://github.com/Choeng-Rayu/rayucode-v2) or
 [`Choeng-Rayu/rayucode-app`](https://github.com/Choeng-Rayu/rayucode-app).
 

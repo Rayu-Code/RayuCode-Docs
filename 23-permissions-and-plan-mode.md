@@ -60,10 +60,10 @@ model so it adjusts safely.
 Lock down which tools a run sees at all:
 
 ```bash
-rayu --profile coding                 # coding toolset only
+rayu --tool-profile coding            # coding toolset only
 rayu --tools read,glob,agentgrep      # read-only investigation
-rayu --disable-tools bash             # disable shell execution entirely
-rayu run --no-tools "summarize this markdown"
+rayu --disabled-tools bash            # disable shell execution entirely
+rayu --disable-base-tools run "summarize this markdown"
 ```
 
 Or persist defaults in `config.toml`:
