@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "label": "Get started",
+      "items": [
+        { "slug": "01-installation", "title": "Installation", "icon": "download" },
+        { "slug": "02-quickstart", "title": "Quickstart", "icon": "rocket" },
+        { "slug": "08-desktop-app", "title": "Desktop app", "icon": "monitor" },
+        { "slug": "17-vscode-extension", "title": "VS Code extension", "icon": "code" },
+        { "slug": "16-telegram", "title": "Telegram bot", "icon": "send" }
+      ]
+    },
+    {
+      "label": "Guides",
+      "items": [
+        { "slug": "22-keyboard-and-input", "title": "Keyboard & input", "icon": "terminal" },
+        { "slug": "23-permissions-and-plan-mode", "title": "Permissions & safety", "icon": "shield" },
+        { "slug": "24-sessions-and-checkpoints", "title": "Sessions & checkpoints", "icon": "workflow" },
+        { "slug": "25-memory-and-project-instructions", "title": "Memory & project instructions", "icon": "book" },
+        { "slug": "26-skills-and-plugins", "title": "Skills & plugins", "icon": "plug" },
+        { "slug": "27-mcp", "title": "MCP servers", "icon": "server" },
+        { "slug": "28-subagents-and-orchestrator", "title": "Subagents & orchestrator", "icon": "network" },
+        { "slug": "29-hooks", "title": "Hooks", "icon": "settings" },
+        { "slug": "30-headless-and-ci", "title": "Headless & CI", "icon": "binary" },
+        { "slug": "31-ide-and-terminals", "title": "IDEs & terminals", "icon": "code" },
+        { "slug": "11-remote-ssh-and-bridges", "title": "Remote SSH & bridges", "icon": "globe" },
+        { "slug": "32-media-generation", "title": "Media generation", "icon": "image" }
+      ]
+    },
+    {
+      "label": "Models and providers",
+      "items": [
+        { "slug": "04-models", "title": "Models", "icon": "cpu" },
+        { "slug": "03-providers", "title": "Providers & authentication", "icon": "plug" },
+        { "slug": "15-api-keys", "title": "API keys and the Rayu API", "icon": "key" },
+        { "slug": "33-audio-api", "title": "Audio API (STT, TTS & Live Translation)", "icon": "audio" }
+      ]
+    },
+    {
+      "label": "Plans and billing",
+      "items": [
+        { "slug": "18-subscription-plans", "title": "Subscription plans", "icon": "credit" },
+        { "slug": "19-credits-and-limits", "title": "Credits and limits", "icon": "gauge" },
+        { "slug": "20-how-token-credit-charge", "title": "How tokens are charged", "icon": "calculator" },
+        { "slug": "21-policies", "title": "Policies", "icon": "shield" }
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        { "slug": "06-cli-reference", "title": "CLI reference", "icon": "terminal" },
+        { "slug": "07-slash-commands", "title": "Slash commands", "icon": "slash" },
+        { "slug": "05-configuration", "title": "Configuration", "icon": "settings" },
+        { "slug": "09-telemetry-and-privacy", "title": "Telemetry & privacy", "icon": "lock" },
+        { "slug": "10-troubleshooting", "title": "Troubleshooting", "icon": "life" }
+      ]
+    }
+  ]
+}

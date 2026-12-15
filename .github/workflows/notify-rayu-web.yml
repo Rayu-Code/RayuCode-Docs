@@ -1,0 +1,33 @@
+name: Notify rayu-web of documentation updates
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.md'
+      - 'docs.json'
+      - 'images/**'
+  workflow_dispatch:
+
+jobs:
+  notify-rayu-web:
+    if: github.event_name == 'workflow_dispatch' || vars.NOTIFY_RAYU_WEB != 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger docs-updated dispatch in Choeng-Rayu/rayu-web
+        env:
+          DISPATCH_TOKEN: ${{ secrets.RAYU_WEB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "RAYU_WEB_DISPATCH_TOKEN is not configured; skipping repository_dispatch."
+            exit 0
+          fi
+
+          curl -fsSL \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $DISPATCH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/Choeng-Rayu/rayu-web/dispatches" \
+            -d '{"event_type":"docs-updated","client_payload":{"ref":"'"${{ github.ref }}"'","sha":"'"${{ github.sha }}"'"}}'
